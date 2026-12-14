@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The Human Shift</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080A0F;--navy:#101827;--blue:#397BFF;--cy:#4DE1FF;--or:#FF8A45;--tx:#F5F7FA;--mu:#A1A9B8}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:auto}
+body{background:var(--bg);color:var(--tx);font:400 16px/1.5 Inter,system-ui,sans-serif;overflow-x:hidden}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+body.nogl{background:radial-gradient(120% 80% at 50% 100%,#1a2c55,#080A0F 70%)}
+#sp{height:700vh}
+.sc{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:8vh 6vw 14vh;pointer-events:none;opacity:0;transition:opacity .9s;background:linear-gradient(180deg,transparent 40%,rgba(8,10,15,.75))}
+.sc.on{opacity:1}
+.sc.mid{justify-content:center;background:radial-gradient(90% 70% at 50% 50%,rgba(8,10,15,.55),transparent)}
+.r{opacity:0;transform:translateY(26px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0)*1s)}
+.sc.on .r{opacity:1;transform:none}.sc:not(.on) .r{transition-delay:0s}
+.k{font:500 12px 'Space Grotesk';letter-spacing:.28em;color:var(--cy);margin-bottom:1.2rem}
+h1,h2{font-family:'Space Grotesk',sans-serif;font-weight:700;line-height:.98;letter-spacing:-.03em;text-transform:uppercase}
+.big{font-size:clamp(2.1rem,7.4vw,7rem);max-width:14em}
+.hl{font-size:clamp(1.9rem,6vw,5.2rem);max-width:13em}
+.ch{display:inline-block;white-space:pre}
+.sub{color:var(--mu);font-size:clamp(1rem,1.6vw,1.4rem);margin-top:1.4rem}
+.or{color:var(--or)}.cy{color:var(--cy)}.bl{color:var(--blue)}
+.kw{display:flex;flex-wrap:wrap;gap:.4rem 2.2rem;margin-top:1.6rem;font:700 clamp(1rem,2.4vw,2rem) 'Space Grotesk';letter-spacing:.06em}
+.lines p{font:500 clamp(1rem,2vw,1.6rem) 'Space Grotesk';color:var(--mu);margin-top:.5rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.4rem;max-width:62rem}
+.st b{display:block;font:700 clamp(2.4rem,8vw,7rem)/1 'Space Grotesk';letter-spacing:-.04em}
+.st small{display:block;color:var(--mu);font-size:clamp(.7rem,1.2vw,.95rem);margin-top:.3rem}
+.note{max-width:46rem;margin-top:1.2rem;font-size:clamp(.8rem,1.3vw,1rem);color:var(--mu);border-left:2px solid var(--or);padding-left:.9rem}
+.note strong{color:var(--tx);font-weight:500}.src{pointer-events:auto;color:var(--cy);font-size:.78rem;margin-top:.8rem;display:inline-block}
+.five{display:flex;flex-wrap:wrap;gap:.2rem 1.6rem;margin-top:1.4rem;font:700 clamp(1.3rem,4.4vw,3.6rem)/1.1 'Space Grotesk';letter-spacing:-.02em}
+.pil{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.9rem;margin-top:1.6rem;max-width:64rem}
+.pil div{border-top:1px solid rgba(255,255,255,.25);padding-top:.7rem}
+.pil b{display:block;font:700 clamp(.9rem,1.5vw,1.2rem) 'Space Grotesk';letter-spacing:.08em}.pil i{font-style:normal;color:var(--cy);font:500 .75rem 'Space Grotesk'}
+.pil p{color:var(--mu);font-size:clamp(.72rem,1.1vw,.9rem);margin-top:.2rem}
+.fin{font:500 clamp(1rem,2.2vw,1.8rem) 'Space Grotesk';max-width:30em;margin-top:1.4rem;color:var(--tx)}
+.title7{font:700 clamp(1.2rem,3vw,2.4rem) 'Space Grotesk';letter-spacing:.5em;margin-top:2rem;color:var(--cy)}
+#brand{position:fixed;top:max(18px,env(safe-area-inset-top));left:6vw;font:500 11px 'Space Grotesk';letter-spacing:.3em;color:var(--mu);z-index:5}
+#bar{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--blue),var(--cy),var(--or));z-index:9}
+#dots{position:fixed;right:max(14px,2vw);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:9}
+#dots button{width:10px;height:10px;border-radius:50%;border:1px solid var(--mu);background:none;cursor:pointer;padding:0;transition:.4s}
+#dots button.on{background:var(--cy);border-color:var(--cy);transform:scale(1.5);box-shadow:0 0 12px var(--cy)}
+#hud{position:fixed;left:6vw;bottom:max(16px,env(safe-area-inset-bottom));display:flex;gap:.5rem;z-index:9;flex-wrap:wrap}
+#hud button,#np button{font:500 11px 'Space Grotesk';letter-spacing:.14em;text-transform:uppercase;color:var(--tx);background:rgba(16,24,39,.7);border:1px solid rgba(255,255,255,.18);padding:.55rem .8rem;border-radius:999px;cursor:pointer;backdrop-filter:blur(8px)}
+#hud button:hover,#np button:hover,#hud button[aria-pressed=true]{border-color:var(--cy);color:var(--cy)}
+#np{position:fixed;top:0;right:0;height:100%;width:min(430px,100vw);background:rgba(10,14,22,.94);border-left:1px solid rgba(255,255,255,.12);z-index:20;transform:translateX(105%);transition:transform .5s cubic-bezier(.2,.7,.2,1);padding:max(20px,env(safe-area-inset-top)) 20px 20px;overflow:auto;backdrop-filter:blur(14px)}
+#np.open{transform:none}
+#np h3{font:700 1.3rem 'Space Grotesk';text-transform:uppercase;margin:.3rem 0}#np .m{color:var(--cy);font:500 11px 'Space Grotesk';letter-spacing:.2em}
+#np .sp{font-size:1.02rem;line-height:1.65;margin:1rem 0}.ps{color:var(--or);font:500 11px 'Space Grotesk';border:1px solid var(--or);border-radius:99px;padding:1px 8px;margin:0 3px;white-space:nowrap}
+#np h4{font:500 11px 'Space Grotesk';letter-spacing:.2em;color:var(--mu);margin:1rem 0 .3rem;text-transform:uppercase}#np li{margin-left:1.1rem;color:var(--mu);font-size:.9rem}
+.chip{display:inline-block;background:rgba(57,123,255,.2);border:1px solid var(--blue);border-radius:99px;padding:1px 10px;margin:2px;font-size:.82rem}
+.row{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.6rem}
+#ld{position:fixed;inset:0;background:var(--bg);z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4rem;transition:opacity 1s,visibility 1s}
+#ld.x{opacity:0;visibility:hidden}#ld b{font:700 clamp(1.4rem,4vw,2.6rem) 'Space Grotesk';letter-spacing:.4em}
+#ld i{width:min(260px,60vw);height:2px;background:#1a2233;position:relative;overflow:hidden}#ld i:after{content:"";position:absolute;inset:0;width:40%;background:linear-gradient(90deg,var(--blue),var(--cy));animation:ls 1.2s infinite ease-in-out}
+@keyframes ls{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr 1fr}#np{top:auto;bottom:0;height:62%;width:100%;border-left:0;border-top:1px solid rgba(255,255,255,.15);transform:translateY(105%)}#dots{gap:10px}.sc{padding-bottom:18vh}}
+@media(prefers-reduced-motion:reduce){.r{transition-delay:0s!important;transform:none;transition-duration:.01s}#ld i:after{animation:none}}
+</style></head><body>
+<div id="ld"><b>THE HUMAN SHIFT</b><i></i></div>
+<canvas id="c"></canvas><div id="bar"></div><div id="brand">THE HUMAN SHIFT</div>
+<nav id="dots" aria-label="Scenes"></nav>
+<div id="sp"></div>
+
+<section class="sc" data-i="0"><div class="k r" style="--d:.2">01 — THE QUESTION</div><h1 class="big" id="h0">WHAT HAPPENS WHEN A MACHINE CAN DO YOUR JOB?</h1><p class="sub r" style="--d:2.6">The future of work is changing.</p></section>
+<section class="sc" data-i="1"><div class="k r">02 — THE DISRUPTION</div><h2 class="hl r" style="--d:.15">THE WORKPLACE IS BEING <span class="or">REDEFINED.</span></h2><div class="lines"><p class="r" style="--d:1.2">Tasks are disappearing.</p><p class="r" style="--d:2.2">Entire industries are adapting.</p><p class="r" style="--d:3.2">Millions of workers face uncertainty.</p></div></section>
+<section class="sc" data-i="2"><div class="k r">03 — THE OPPORTUNITY</div><h2 class="hl r" style="--d:.15">WHAT IF MACHINES FREED US <span class="cy">INSTEAD?</span></h2><div class="kw"><span class="r" style="--d:1.2">LESS REPETITION.</span><span class="r cy" style="--d:2.2">MORE CREATIVITY.</span><span class="r bl" style="--d:3.2">GREATER PRODUCTIVITY.</span></div></section>
+<section class="sc mid" data-i="3"><div class="k r">04 — THE NUMBERS</div><p class="sub r" style="--d:.1;margin:0">Global employment projections across five major trends, 2027–2032.</p>
+<div class="stats"><div class="st r" style="--d:.5"><b class="bl"><span data-n="217">0</span>M</b><small>Projected jobs created by 2032</small></div><div class="st r" style="--d:1.2"><b class="or"><span data-n="128">0</span>M</b><small>Projected jobs displaced by 2032</small></div><div class="st r" style="--d:2"><b class="cy">+<span data-n="89">0</span>M</b><small>Projected net employment increase</small></div></div>
+<p class="note r" style="--d:2.8"><strong>AI is identified as the most consequential driver of business transformation and the largest single driver of both job creation and job displacement.</strong> Its own net effect is small: about +0.4 million jobs (roughly 19M created, 18M displaced). These are employer projections for five macrotrends, not AI alone, and not guaranteed outcomes.</p>
+<a class="src r" style="--d:3.2" href="https://www.weforum.org/publications/the-future-of-jobs-report-2027" target="_blank" rel="noopener">Source: World Economic Forum — Future of Jobs Report 2027.</a></section>
+<section class="sc" data-i="4"><div class="k r">05 — THE HUMAN ADVANTAGE</div><h2 class="hl r" style="--d:.15">WHAT MAKES US <span class="cy">IRREPLACEABLE?</span></h2><div class="five"><span class="r" style="--d:1">CREATIVITY</span><span class="r or" style="--d:1.7">EMPATHY</span><span class="r" style="--d:2.4">CRITICAL THINKING</span><span class="r cy" style="--d:3.1">LEADERSHIP</span><span class="r" style="--d:3.8">ADAPTABILITY</span></div></section>
+<section class="sc" data-i="5"><div class="k r">06 — THE SOLUTION</div><h2 class="hl r" style="--d:.15">WE MUST PREPARE, <span class="cy">NOT PANIC.</span></h2><div class="pil"><div class="r" style="--d:1"><i>01</i><b>EDUCATION</b><p>Teach digital literacy and responsible AI use.</p></div><div class="r" style="--d:1.6"><i>02</i><b>RESKILLING</b><p>Help workers develop skills for emerging professions.</p></div><div class="r" style="--d:2.2"><i>03</i><b>PROTECTION</b><p>Establish policies that protect workers affected by automation.</p></div><div class="r" style="--d:2.8"><i>04</i><b>HUMAN CONTROL</b><p>Ensure responsible human oversight of important decisions.</p></div></div></section>
+<section class="sc" data-i="6"><div class="k r">07 — THE FINAL MESSAGE</div><h2 class="hl r" style="--d:.2">THE FUTURE BELONGS TO THOSE WHO <span class="or">ADAPT.</span></h2><p class="fin r" style="--d:3">WE SHOULD NOT COMPETE AGAINST THE FUTURE. WE SHOULD LEARN TO BUILD IT.</p><div class="title7 r" style="--d:6">THE HUMAN SHIFT</div></section>
+
+<div id="hud"><button id="bS" aria-pressed="false">Sound off</button><button id="bN" aria-pressed="false">Presenter (N)</button><button id="bF">Fullscreen (F)</button><button id="bR">Replay</button></div>
+<aside id="np" aria-label="Presenter notes"></aside>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const SC=[
+{t:'The Question',d:'0:00–0:20',e:['machine','your job','right now'],p:'Pause 2 seconds after “sitting at your desk”, and again before the question.',x:'Slow and quiet. Look at the audience, not the screen. Let the headline finish appearing before you ask it.',s:`Imagine arriving at work tomorrow to find a machine already sitting at your desk. Your name is still on the door, but the work is being done without you. [pause] What happens when a machine can do your job? For millions of people, that is no longer science fiction. It is the question they are living with right now.`},
+{t:'The Disruption',d:'0:20–0:45',e:['redefining','real','half of the story'],p:'Short pause after “I won’t dismiss them”.',x:'Serious, steady tone. Let the three lines appear while you speak; do not read them.',s:`Artificial intelligence and automation are redefining the workplace. Warehouses, offices and hospitals are already changing. Routine tasks are disappearing, entire industries are adapting, and many workers feel uncertain. Those fears are real, and I won’t dismiss them. [pause] But fear is only half of the story.`},
+{t:'The Opportunity',d:'0:45–1:10',e:['time they give back','creativity','embrace'],p:'Pause after “give back”.',x:'Shift to warmer, brighter energy. Smile slightly; this is the optimistic turn.',s:`Because the real question is not whether machines will work. It is what we do with the time they give back. [pause] When AI handles repetitive tasks, people can focus on creativity, problem-solving and communication. Imagine a nurse spending less time on paperwork and more time with patients. That is why we should embrace the development of AI.`},
+{t:'The Numbers',d:'1:10–1:40',e:['217 million','128 million','89 million','projections, not promises'],p:'Pause as each number lands on screen. Pause before “Change is certain.”',x:'Slow down on the figures. Gesture toward the screen at “89 million”. Stay precise about “five trends, not AI alone”.',s:`The evidence supports this. The World Economic Forum’s Future of Jobs Report 2027 expects 217 million jobs to be created by 2032, [pause] while 128 million are displaced. That is a net gain of 89 million. These figures cover five major trends, not AI alone, and they are projections, not promises. Still, AI is named the largest single driver of both job creation and displacement. [pause] Change is certain. The outcome depends on us.`},
+{t:'The Human Advantage',d:'1:40–2:05',e:['irreplaceable','investing in'],p:'Beat between each of the five qualities.',x:'Say the five words slowly, matching them as they appear. Calm, confident.',s:`So what makes us irreplaceable? [pause] Creativity. Empathy. Critical thinking. Leadership. Adaptability. I am not claiming machines can never do these things. I am saying these are strengths worth investing in, and they matter more when machines handle the routine.`},
+{t:'The Solution',d:'2:05–2:40',e:['negligence','one in seven','prepare, not panic'],p:'Pause after “negligence” and before the list of solutions.',x:'Firm, purposeful. Count the four solutions on your fingers.',s:`But optimism without action is negligence. [pause] The same report warns that one in seven workers risk being left behind. So we must prepare, not panic. Schools must teach digital literacy. Workers need real chances to reskill. Governments must protect people affected by automation. And humans must keep control of important decisions.`},
+{t:'The Final Message',d:'2:40–3:00',e:['adapt','build it'],p:'Pause before the last two sentences, and again before “Thank you.”',x:'Slow down. Lower your voice slightly. Hold eye contact through the final line, then let the screen fade.',s:`The future will not wait for us, but it will reward those who adapt. The choice is not between humans and machines. It is between preparing and being surprised. [pause] We should not compete against the future. We should learn to build it. [pause] Thank you.`}];
+const wc=t=>t.replace(/\[pause\]/g,'').trim().split(/\s+/).length,TW=SC.reduce((a,s)=>a+wc(s.s),0);
+const ph=t=>t.replace(/\[pause\]/g,'<span class="ps">⏸ pause</span>');
+
+// ---------- DOM: dots, split headline, notes
+const dots=$('#dots');SC.forEach((s,i)=>{const b=document.createElement('button');b.title=(i+1)+' — '+s.t;b.setAttribute('aria-label','Scene '+(i+1)+': '+s.t);b.onclick=()=>go(i);dots.appendChild(b)});
+{const h=$('#h0'),tx=h.textContent;h.textContent='';let n=0;tx.split(' ').forEach(w=>{const wd=document.createElement('span');wd.style.whiteSpace='nowrap';wd.style.display='inline-block';[...w].forEach(c=>{const s=document.createElement('span');s.className='ch r';s.textContent=c;s.style.setProperty('--d',(.5+n++*.035).toFixed(2));wd.appendChild(s)});h.appendChild(wd);h.appendChild(document.createTextNode(' '))})}
+const NP=$('#np');let full=false;
+function notes(i){const s=SC[i];NP.innerHTML=`<div class="row"><button id="nc">Close (N)</button><button id="np1">← Prev</button><button id="np2">Next →</button><button id="nf">${full?'Scene view':'Full script'}</button></div>`+(full?`<div class="m">FULL SCRIPT · ≈${TW} WORDS · ~3:00</div>`+SC.map((q,k)=>`<h4>${k+1}. ${q.t} · ${q.d}</h4><p>${ph(q.s)}</p>`).join(''):`<div class="m">SCENE ${i+1} / 7 · ${s.d}</div><h3>${s.t}</h3><div class="sp">${ph(s.s)}</div><h4>Emphasize</h4>${s.e.map(w=>`<span class="chip">${w}</span>`).join('')}<h4>Pauses</h4><ul><li>${s.p}</li></ul><h4>Delivery</h4><ul><li>${s.x}</li></ul><h4>Script length</h4><ul><li>This scene ≈ ${wc(s.s)} words · full speech ≈ ${TW} words</li></ul>`);
+$('#nc').onclick=tn;$('#np1').onclick=()=>step(-1);$('#np2').onclick=()=>step(1);$('#nf').onclick=()=>{full=!full;notes(cur)}}
+function tn(){NP.classList.toggle('open');$('#bN').setAttribute('aria-pressed',NP.classList.contains('open'))}
+
+// ---------- navigation (scroll is the single source of truth)
+const vh=()=>innerHeight;let cur=-1,tgt=null,sc=0,pd=0;
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),sm=x=>x*x*(3-2*x);
+function go(i){i=clamp(i,0,6);tgt=i;scrollTo({top:i*vh(),behavior:RM?'auto':'smooth'})}
+function step(d){go((tgt??Math.round(sc))+d)}
+['wheel','touchstart','pointerdown'].forEach(e=>addEventListener(e,()=>tgt=null,{passive:true}));
+addEventListener('keydown',e=>{const k=e.key;if(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||k===' '){e.preventDefault();step(1)}else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'){e.preventDefault();step(-1)}else if(k==='n'||k==='N')tn();else if(k==='f'||k==='F')fs();else if(k==='Escape'){if(NP.classList.contains('open'))tn()}else if(k==='Home')go(0);else if(k==='End')go(6)});
+function fs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{})}
+$('#bN').onclick=tn;$('#bF').onclick=fs;$('#bR').onclick=()=>{scrollTo({top:0,behavior:'auto'});kC=0;pb=0;br=0;tgt=0;cur=-1;t0=performance.now()};
+
+// ---------- sound (off by default)
+let ac,mg,on=false;
+$('#bS').onclick=function(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.gain.value=0;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=380;[55,82.4,110.3].forEach((fr,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=i?'sine':'triangle';o.frequency.value=fr;g.gain.value=.3;o.connect(g).connect(f);o.start()});f.connect(mg).connect(ac.destination)}
+on=!on;ac.resume();mg.gain.setTargetAtTime(on?.05:0,ac.currentTime,.6);this.textContent=on?'Sound on':'Sound off';this.setAttribute('aria-pressed',on)};
+function blip(f=520,v=.03){if(!on)return;const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.6);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.6)}
+
+// ---------- counters
+let kC=0,lastT=performance.now()/1000;
+function counters(dt){const a=cur===3;kC=a?Math.min(1,kC+dt/(RM?.01:2.6)):0;const e=1-Math.pow(1-kC,3);$$('[data-n]').forEach(n=>n.textContent=Math.round(+n.dataset.n*e))}
+
+function setActive(i){cur=i;$$('.sc').forEach((s,k)=>s.classList.toggle('on',k===i));[...dots.children].forEach((b,k)=>b.classList.toggle('on',k===i));notes(i);blip(i===3?330:520+i*40,i===3?.05:.025)}
+
+// ---------- WebGL world
+let R,ok=false,t0=performance.now(),pb=0,br=0,mx=0,my=0;
+const W=typeof THREE!=='undefined'?new THREE.Scene():null;
+try{if(typeof THREE==='undefined')throw 0;R=new THREE.WebGLRenderer({canvas:$('#c'),antialias:true,powerPreference:'high-performance'});ok=true}catch(e){document.body.classList.add('nogl')}
+const A={arms:[],crates:[],bars:[],orbit:[],str:null,hands:{},glow:null,sun:null,lights:[],orb:null,pill:[]};
+const camA=[],lookA=[];
+let C,PT;
+if(ok){
+R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.toneMapping=THREE.ACESFilmicToneMapping;
+W.background=new THREE.Color(0x080A0F);W.fog=new THREE.FogExp2(0x080A0F,.02);
+C=new THREE.PerspectiveCamera(55,1,.1,300);
+W.add(new THREE.AmbientLight(0x2a3a60,.9));
+const M=(c,e=0,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.35,metalness:.7,emissive:c,emissiveIntensity:e},o));
+const steel=M(0x1b2336,.04),dark=M(0x05070b,0,{roughness:.8,metalness:.1}),blue=M(0x397BFF,.8),cy=M(0x4DE1FF,.9),or=M(0xFF8A45,.9),grey=M(0x7d8799,.1,{roughness:.6});
+const G=[];for(let i=0;i<7;i++){const g=new THREE.Group();g.position.z=-30*i;W.add(g);G.push(g);
+ const fl=new THREE.Mesh(new THREE.PlaneGeometry(60,60),M(0x0b1220,0,{roughness:.22,metalness:.9}));fl.rotation.x=-Math.PI/2;fl.position.z=-14;g.add(fl);
+ const gr=new THREE.GridHelper(60,30,0x397BFF,0x14233f);gr.position.set(0,.01,-14);gr.material.transparent=true;gr.material.opacity=.35;g.add(gr);
+ const L=new THREE.PointLight([0x397BFF,0xFF8A45,0x4DE1FF,0x397BFF,0x4DE1FF,0x4DE1FF,0xFF8A45][i],1.6,30);L.position.set(0,6,-4);g.add(L);A.lights.push(L)}
+const bx=(g,w,h,d,m,x,y,z)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);g.add(o);return o};
+const hu=(m,s=1)=>{const g=new THREE.Group();[[.3,.36,1.5,1.35],[.3,.25,.7,.3]].forEach(a=>{const b=new THREE.Mesh(new THREE.CylinderGeometry(a[0],a[1],a[2],14),m);b.position.y=a[3];g.add(b)});const h=new THREE.Mesh(new THREE.SphereGeometry(.27,16,12),m);h.position.y=2.4;g.add(h);g.scale.setScalar(s);return g};
+const arm=(m,mc)=>{const g=new THREE.Group(),b=new THREE.Mesh(new THREE.CylinderGeometry(.6,.8,.4,16),mc);b.position.y=.2;const p1=new THREE.Group();p1.position.y=.4;const u=new THREE.Mesh(new THREE.BoxGeometry(.3,2.2,.3),m);u.position.y=1.1;const p2=new THREE.Group();p2.position.y=2.2;const l=new THREE.Mesh(new THREE.BoxGeometry(.25,1.8,.25),m);l.position.y=.9;const c=new THREE.Mesh(new THREE.BoxGeometry(.6,.15,.2),mc);c.position.y=1.85;p2.add(l,c);p1.add(u,p2);g.add(b,p1);g.p1=p1;g.p2=p2;return g};
+// S1 office
+{const g=G[0];const scr=new THREE.Mesh(new THREE.PlaneGeometry(9,5),new THREE.MeshBasicMaterial({color:0x397BFF}));scr.position.set(0,3.2,-8);g.add(scr);A.screen=scr;
+ {const hm=hu(dark,1.15);hm.position.set(0,0,-4);g.add(hm)}
+ [-5,5].forEach(x=>bx(g,2.4,.15,1.2,steel,x,1.1,-5));[-5,5].forEach(x=>bx(g,1.2,.8,.05,cy,x,1.7,-5.4));
+ const rb=new THREE.Group();rb.position.set(6,0,-11);bx(rb,1.6,2.4,1,dark,0,2,0);bx(rb,1,.9,.9,dark,0,3.6,0);bx(rb,.9,.12,.1,or,0,3.65,.5);bx(rb,.4,2,.4,dark,-1.2,2,0);bx(rb,.4,2,.4,dark,1.2,2,0);g.add(rb);A.rb=rb}
+// S2 factory
+{const g=G[1];bx(g,16,.5,2.4,steel,0,.6,-4);bx(g,16,.08,2.4,or,0,.88,-4).material=M(0x3a2214,.1);
+ [-5,0,5].forEach((x,k)=>{const a=arm(steel,or);a.position.set(x,.8,-6.2);a.ph=k*1.3;g.add(a);A.arms.push(a)});
+ for(let k=0;k<6;k++){const c=bx(g,.9,.7,.9,M(0xc9d2e3,.05,{roughness:.6}),-8+k*3,1.25,-4);A.crates.push(c)}
+ [-9,9].forEach(x=>{const h=hu(grey,.95);h.position.set(x,0,-1);g.add(h)})}
+// S3 collaboration
+{const g=G[2];bx(g,9,.15,2.6,steel,0,1.4,-4);bx(g,8.8,.05,2.4,cy,0,1.5,-4).material=M(0x0c3040,.3);
+ const a=arm(steel,cy);a.position.set(5.5,0,-6);a.ph=0;a.scale.setScalar(.8);g.add(a);A.arms.push(a);
+ [-2.5,0,2.5].forEach(x=>{const h=hu(M(0xdfe7f5,.12),1);h.position.set(x,0,-2.6);g.add(h)});
+ [[-3,4,-6],[0,4.8,-7],[3,4,-6]].forEach(p=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(2.6,1.7),new THREE.MeshBasicMaterial({color:0x4DE1FF,transparent:true,opacity:.18,side:2}));m.position.set(...p);g.add(m);const e=new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),new THREE.LineBasicMaterial({color:0x4DE1FF}));e.position.copy(m.position);g.add(e);A.pill.push([m,e])});
+ const o=new THREE.Mesh(new THREE.SphereGeometry(.45,24,16),cy);o.position.set(0,3,-4);g.add(o);A.orb=o}
+// S4 data
+{const g=G[3];[[-4.2,0x397BFF],[0,0xFF8A45],[4.2,0x4DE1FF]].forEach(([x,c],k)=>{const b=bx(g,2.2,1,2.2,M(c,.7),x,.5,-5);A.bars.push(b)})}
+// S5 human advantage
+{const g=G[4];const h=hu(M(0xdfe7f5,.2),1.35);h.position.set(0,0,-2);g.add(h);
+ const st=new THREE.Mesh(new THREE.IcosahedronGeometry(3.6,1),new THREE.MeshBasicMaterial({color:0x397BFF,wireframe:true,transparent:true,opacity:.6}));st.position.set(0,4.2,-10);g.add(st);A.str=st;
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(5,.04,8,80),cy);ring.position.copy(st.position);ring.rotation.x=1.2;g.add(ring);A.ring=ring;
+ for(let k=0;k<5;k++){const s=new THREE.Mesh(new THREE.SphereGeometry(.22,16,12),k%2?or:cy);g.add(s);A.orbit.push([s,k,st.position])}}
+// S6 pillars
+{const g=G[5];const tops=[new THREE.OctahedronGeometry(.8),new THREE.TorusKnotGeometry(.5,.16,60,8),new THREE.IcosahedronGeometry(.8),new THREE.TorusGeometry(.7,.14,12,40)];
+ [-6,-2,2,6].forEach((x,k)=>{const h=2.6+k*.5;bx(g,1.6,h,1.6,steel,x,h/2,-6);const t=new THREE.Mesh(tops[k],[cy,blue,or,cy][k]);t.position.set(x,h+1.3,-6);g.add(t);A.pill.push([t])})}
+// S7 hands + sun
+{const g=G[6];const mk=(m)=>{const h=new THREE.Group();bx(h,3.2,.34,.38,m,-1.8,0,0);bx(h,.55,.4,.62,m,.05,0,0);[[-.2,.1],[-.07,.05],[.07,.0],[.2,-.05]].forEach((f,k)=>bx(h,k===0?.9:.7,.1,.11,m,.7,f[0]*.3-.02,f[0]*.55));const th=bx(h,.4,.1,.12,m,.2,-.02,.4);th.rotation.y=-.5;return h};
+ const L=mk(M(0xdfe7f5,.25,{roughness:.5})),Rr=mk(M(0x4DE1FF,.6));L.position.set(-4,2.5,-4);Rr.position.set(4,2.5,-4);Rr.rotation.y=Math.PI;g.add(L,Rr);A.hands={L,Rr};
+ const cv=document.createElement('canvas');cv.width=cv.height=256;const x=cv.getContext('2d'),gd=x.createRadialGradient(128,128,0,128,128,128);gd.addColorStop(0,'rgba(255,200,140,1)');gd.addColorStop(.25,'rgba(255,138,69,.7)');gd.addColorStop(1,'rgba(255,138,69,0)');x.fillStyle=gd;x.fillRect(0,0,256,256);
+ const sn=new THREE.Mesh(new THREE.PlaneGeometry(70,70),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,fog:false,opacity:.15}));sn.position.set(0,4,-48);g.add(sn);A.sun=sn;
+ const hz=new THREE.Mesh(new THREE.PlaneGeometry(120,.08),new THREE.MeshBasicMaterial({color:0xFF8A45,fog:false}));hz.position.set(0,.2,-47);g.add(hz)}
+// particles
+{const n=1400,p=new Float32Array(n*3);for(let i=0;i<n;i++){p[i*3]=(Math.random()-.5)*40;p[i*3+1]=Math.random()*14;p[i*3+2]=10-Math.random()*205}
+ const gm=new THREE.BufferGeometry();gm.setAttribute('position',new THREE.BufferAttribute(p,3));PT=new THREE.Points(gm,new THREE.PointsMaterial({size:.07,color:0x4DE1FF,transparent:true,opacity:.55,depthWrite:false}));W.add(PT)}
+// camera anchors
+const cp=[[0,2.4,9],[0,3,11],[0,2.8,9],[0,4.2,11],[0,2.8,8],[0,3.2,12],[0,2.2,8]],lk=[[0,2.4,-6],[0,1.8,-4],[0,2.6,-5],[0,2.6,-5],[0,3.2,-8],[0,2.6,-5],[0,2.6,-6]];
+cp.forEach((a,i)=>{camA.push(new THREE.Vector3(a[0],a[1],a[2]-30*i));lookA.push(new THREE.Vector3(lk[i][0],lk[i][1],lk[i][2]-30*i))});
+const rs=()=>{R.setSize(innerWidth,innerHeight,false);C.aspect=innerWidth/innerHeight;C.fov=innerWidth<innerHeight?72:55;C.updateProjectionMatrix()};addEventListener('resize',rs);rs();
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+addEventListener('pagehide',()=>{W.traverse(o=>{o.geometry?.dispose();[].concat(o.material||[]).forEach(m=>m.dispose())});R.dispose()});
+}
+const pos=W&&new THREE.Vector3(),look=W&&new THREE.Vector3();
+// ---------- main loop
+function tick(){requestAnimationFrame(tick);if(document.hidden)return;const now=performance.now()/1000,dt=Math.min(.05,now-lastT);lastT=now;const t=now-t0/1000;
+ sc=clamp(scrollY/vh(),0,6);pd+=(sc-pd)*(RM?1:.075);
+ const idx=Math.round(sc);if(idx!==cur)setActive(idx);if(tgt!==null&&Math.abs(scrollY-tgt*vh())<3)tgt=null;
+ $('#bar').style.width=(sc/6*100)+'%';counters(dt);
+ if(!ok)return;
+ const i=Math.min(5,Math.floor(pd)),f=sm(pd-i);pb+=((cur===6?1:0)-pb)*(RM?1:.008);br+=((cur===6?1:0)-br)*(RM?1:.006);
+ pos.lerpVectors(camA[i],camA[i+1],f);look.lerpVectors(lookA[i],lookA[i+1],f);
+ const intro=Math.max(0,1-t/5)*(pd<.5?1:0);pos.z+=intro*6+pb*9;pos.y+=pb*1.4;pos.x+=mx*.6;pos.y-=my*.3;C.position.copy(pos);C.lookAt(look);
+ const intr=Math.min(1,t*.25);A.lights[0].intensity=1.8*intr;A.screen.material.color.setScalar(.25+.75*intr);
+ if(!RM){A.arms.forEach(a=>{const s=Math.sin(t*1.3+a.ph);a.p1.rotation.z=s*.5;a.p2.rotation.z=-.9+Math.sin(t*1.3+a.ph+1)*.6});
+  A.crates.forEach(c=>{c.position.x+=dt*1.6;if(c.position.x>8)c.position.x=-8});
+  A.rb.position.x=6-clamp(pd,0,1)*.3;A.orb.scale.setScalar(1+Math.sin(t*2)*.08);
+  A.str.rotation.y=t*.15;A.str.rotation.x=t*.07;A.ring.rotation.z=t*.2;
+  A.orbit.forEach(([s,k,c])=>{const a=t*.5+k*1.2566;s.position.set(c.x+Math.cos(a)*5,c.y+Math.sin(a*1.3)*1.6,c.z+Math.sin(a)*5)});
+  A.pill.forEach(([m],k)=>{if(m.geometry.type!=='PlaneGeometry')m.rotation.y=t*.6+k;});PT.position.y=Math.sin(t*.2)*.25}
+ const e=1-Math.pow(1-kC,3),H=[6.5,3.8,2.7],S=[0,.3,.65];A.bars.forEach((b,k)=>{const q=sm(clamp((e-S[k])/(1-S[k]),0,1)),h=Math.max(.02,H[k]*q);b.scale.y=h;b.position.y=h/2});
+ if(cur===6){A.hz=(A.hz||0)+dt/6}else A.hz=0;const h=sm(clamp(A.hz,0,1)),gap=4.2-3.1*h;A.hands.L.position.x=-gap;A.hands.Rr.position.x=gap;
+ A.sun.material.opacity=.15+br*.85;A.lights[6].intensity=1.2+br*2.2;R.toneMappingExposure=1+br*.5;
+ R.render(W,C)}
+tick();
+addEventListener('load',()=>setTimeout(()=>$('#ld').classList.add('x'),RM?100:1400));
+</script></body></html>
